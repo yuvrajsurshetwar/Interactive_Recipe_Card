@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Recipe Card</title>
+
+<style>
+/* ===== GENERAL STYLES ===== */
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* ===== CARD ANIMATION ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    background: #fff;
+    width: 360px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    animation: fadeIn 0.8s ease;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* ===== TEXT ===== */
+.info {
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+/* ===== BUTTONS ===== */
+button {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    background: #8b0000;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+}
+
+button:hover {
+    background: #b22222;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* ===== INGREDIENTS ANIMATION ===== */
+#ingredients {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.6s ease, opacity 0.6s ease;
+}
+
+#ingredients.show {
+    max-height: 300px;
+    opacity: 1;
+}
+
+ul li:hover, ol li:hover {
+    color: #8b0000;
+    text-decoration: underline;
+}
+
+/* ===== STEPS ===== */
+ol li {
+    opacity: 0.6;
+    transition: opacity 0.4s, transform 0.4s;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+.active {
+    background: #ffe4e1;
+    padding: 6px;
+    border-radius: 5px;
+    opacity: 1;
+    animation: pulse 0.6s ease;
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress {
+    width: 100%;
+    height: 10px;
+    background: #ddd;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #8b0000, #ff4d4d);
+    border-radius: 5px;
+    transition: width 0.6s ease;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .card {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Chocolate Cake</h1>
+
+    <img src="images.jpg" alt="Chocolate Cake">
+
+    <p class="info">Prep Time: 45 mins | Serves: 4</p>
+
+    <button onclick="toggleIngredients()">Show Ingredients</button>
+
+    <ul id="ingredients">
+        <li>Flour</li>
+        <li>Sugar</li>
+        <li>Cocoa Powder</li>
+        <li>Butter</li>
+        <li>Eggs</li>
+    </ul>
+
+    <button onclick="startCooking()">Start Cooking</button>
+
+    <ol id="steps">
+        <li>Preheat the oven to 180°C.</li>
+        <li>Mix dry ingredients.</li>
+        <li>Add wet ingredients and mix well.</li>
+        <li>Pour into baking tray.</li>
+        <li>Bake for 30 minutes.</li>
+    </ol>
+
+    <div class="progress">
+        <div id="progressBar"></div>
+    </div>
+
+    <button onclick="nextStep()">Next Step</button>
+</div>
+
+<script>
+let currentStep = -1;
+const steps = document.querySelectorAll("#steps li");
+
+function toggleIngredients() {
+    document.getElementById("ingredients").classList.toggle("show");
+}
+
+function startCooking() {
+    currentStep = 0;
+    updateSteps();
+}
+
+function nextStep() {
+    if (currentStep < steps.length - 1) {
+        currentStep++;
+        updateSteps();
+    }
+}
+
+function updateSteps() {
+    steps.forEach(step => step.classList.remove("active"));
+    steps[currentStep].classList.add("active");
+
+    let progress = ((currentStep + 1) / steps.length) * 100;
+    document.getElementById("progressBar").style.width = progress + "%";
+}
+</script>
+
+</body>
+</html>
